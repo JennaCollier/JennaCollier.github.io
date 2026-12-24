@@ -194,12 +194,12 @@
         </div>
       </section>
     </main>
-    <footer><span>© Jenna Collier · <span class="footer-note">Views expressed here are my own.</span></span><div class="footer-links"><a href="https://github.com/JennaCollier">GitHub</a><a href="https://www.linkedin.com/in/jennalynncollier">LinkedIn</a></div></footer>
+    <footer><span>© Jenna Collier · <span class="footer-note">Views expressed here are my own.</span></span><div class="footer-links"><a href="https://github.com/JennaCollier">GitHub</a><a href="https://www.linkedin.com/in/jennalynncollier">LinkedIn</a><a href="https://developers.cloudflare.com/web-analytics/get-started/rum-beacon/#privacy-information">Analytics privacy</a></div></footer>
   </div>
 
 
   <script>
-    // Retire cookies from the previous analytics setup. No analytics requests are sent.
+    // Retire cookies from the previous Google analytics setup.
     try {
       localStorage.removeItem('jc-analytics-consent');
       document.cookie.split(';').forEach(function(cookie) {
@@ -211,5 +211,8 @@
       });
     } catch (_) {}
   </script>
+  <!-- Cloudflare Web Analytics -->
+  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"10b6f781d5c6426ba23884c2e71a48b4"}'></script>
+  <!-- End Cloudflare Web Analytics -->
 </body>
 </html>
