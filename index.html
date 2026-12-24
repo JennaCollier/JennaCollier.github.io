@@ -80,16 +80,6 @@
     footer {border-top:1px solid var(--line); padding:24px 0 38px; display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:12px; color:var(--secondary);}
     .header-controls {display:flex; align-items:center; gap:22px; flex-wrap:wrap;}
     .footer-note {font-size:12px; color:var(--secondary);}
-
-    .privacy-trigger {font:inherit; color:var(--green); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px;}
-    .privacy-panel {position:fixed; right:20px; bottom:20px; z-index:10; width:min(390px,calc(100% - 40px)); background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:20px; box-shadow:0 8px 40px #0002; color:var(--ink); font-size:14px;}
-    .privacy-panel[hidden] {display:none;}
-    .privacy-panel h2 {margin:0 0 5px; font:600 16px var(--sans);}
-    .privacy-panel p {margin:0 0 12px; color:var(--secondary);}
-    .privacy-actions {display:flex; flex-wrap:wrap; gap:10px; align-items:center;}
-    .privacy-actions button {font:inherit; font-weight:600; border:1px solid var(--line); border-radius:5px; padding:9px 13px; cursor:pointer; color:var(--ink); background:var(--card-bg);}
-    .privacy-actions .privacy-allow {color:var(--button-ink); background:var(--button-bg); border-color:var(--button-bg);}
-    .privacy-actions button:focus-visible,.privacy-trigger:focus-visible {outline:2px solid var(--green); outline-offset:3px;}
     .footer-links {display:flex; gap:20px; flex-wrap:wrap;}
     @media (max-width:860px) {
       .wrap {width:min(680px,calc(100% - 48px));}
@@ -154,7 +144,7 @@
         <div>
           <p class="eyebrow">Computational immunology &amp; AI</p>
           <h1>Translating AI into <span>immunological discoveries</span></h1>
-          <p class="intro">I'm a principal AI immunologist at Genentech, trained in experimental immunology and pathology. My research interests bring together computational biology and artificial intelligence to understand how immune cells function in health and disease.</p>
+          <p class="intro">I'm a principal AI immunologist at Genentech, trained in experimental immunology and AI/ML. My research interests bring together computational biology and artificial intelligence to understand how immune cells function in health and disease.</p>
           <div class="hero-links">
             <a class="primary" href="#research">Research interests</a>
             <a href="#publications">Selected publications</a>
@@ -204,81 +194,22 @@
         </div>
       </section>
     </main>
-    <footer><span>© Jenna Collier · <span class="footer-note">Views expressed here are my own.</span></span><div class="footer-links"><a href="https://github.com/JennaCollier">GitHub</a><a href="https://www.linkedin.com/in/jennalynncollier">LinkedIn</a><button id="analytics-settings" class="privacy-trigger" type="button" aria-controls="analytics-preference" aria-expanded="false">Analytics preferences</button></div></footer>
+    <footer><span>© Jenna Collier · <span class="footer-note">Views expressed here are my own.</span></span><div class="footer-links"><a href="https://github.com/JennaCollier">GitHub</a><a href="https://www.linkedin.com/in/jennalynncollier">LinkedIn</a></div></footer>
   </div>
 
 
-  <aside id="analytics-preference" class="privacy-panel" aria-labelledby="privacy-title" hidden>
-    <h2 id="privacy-title">Website analytics</h2>
-    <p>Optional Google Analytics helps me understand how many people visit this site. You can allow or decline analytics and change your choice at any time. <a href="https://policies.google.com/technologies/partner-sites">How Google uses data</a>.</p>
-    <div class="privacy-actions">
-      <button id="analytics-decline" type="button">Decline</button>
-      <button id="analytics-allow" class="privacy-allow" type="button">Allow analytics</button>
-    </div>
-  </aside>
   <script>
-    (function () {
-      var key = 'jc-analytics-consent';
-      var choice = null, loaded = false;
-      var panel = document.getElementById('analytics-preference');
-      var trigger = document.getElementById('analytics-settings');
-      var allow = document.getElementById('analytics-allow');
-      var decline = document.getElementById('analytics-decline');
-      try { choice = localStorage.getItem(key); } catch (_) {}
-      function gtag() { window.dataLayer.push(arguments); }
-      function loadAnalytics() {
-        if (loaded) return;
-        loaded = true;
-        window.dataLayer = window.dataLayer || [];
-        gtag('consent', 'default', {
-          analytics_storage: 'granted',
-          ad_storage: 'denied',
-          ad_user_data: 'denied',
-          ad_personalization: 'denied'
-        });
-        gtag('set', 'allow_google_signals', false);
-        gtag('set', 'allow_ad_personalization_signals', false);
-        window.dataLayer.push({'gtm.start': Date.now(), event: 'gtm.js'});
-        var script = document.createElement('script');
-        script.async = true;
-        script.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-TMBJN53K';
-        document.head.appendChild(script);
-      }
-      function clearAnalyticsCookies() {
-        document.cookie.split(';').forEach(function (cookie) {
-          var name = cookie.split('=')[0].trim();
-          if (/^_ga(?:_|$)/.test(name)) {
-            document.cookie = name + '=; Max-Age=0; Path=/';
-            document.cookie = name + '=; Max-Age=0; Path=/; Domain=jennacollier.com';
-          }
-        });
-      }
-      function save(value) {
-        choice = value;
-        try { localStorage.setItem(key, value); } catch (_) {}
-        panel.hidden = true;
-        trigger.setAttribute('aria-expanded', 'false');
-        trigger.focus();
-        if (value === 'allow') loadAnalytics();
-        else if (loaded) {
-          gtag('consent', 'update', {analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
-          clearAnalyticsCookies();
-          location.reload();
+    // Retire cookies from the previous analytics setup. No analytics requests are sent.
+    try {
+      localStorage.removeItem('jc-analytics-consent');
+      document.cookie.split(';').forEach(function(cookie) {
+        var name = cookie.split('=')[0].trim();
+        if (/^_ga(?:_|$)/.test(name)) {
+          document.cookie = name + '=; Max-Age=0; Path=/';
+          document.cookie = name + '=; Max-Age=0; Path=/; Domain=jennacollier.com';
         }
-      }
-      trigger.addEventListener('click', function () {
-        panel.hidden = !panel.hidden;
-        trigger.setAttribute('aria-expanded', String(!panel.hidden));
-        if (!panel.hidden) decline.focus();
       });
-      allow.addEventListener('click', function () { save('allow'); });
-      decline.addEventListener('click', function () { save('decline'); });
-      if (choice === 'allow') loadAnalytics();
-      else if (choice !== 'decline') {
-        panel.hidden = false;
-        trigger.setAttribute('aria-expanded', 'true');
-      } else clearAnalyticsCookies();
-    })();
+    } catch (_) {}
   </script>
 </body>
 </html>
