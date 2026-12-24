@@ -3,20 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Jenna Collier, PhD | Computational Immunology</title>
+  <title>Translating AI into immunological discoveries | Jenna Collier, PhD</title>
   <meta name="description" content="Jenna Collier, PhD — computational immunology, T cell biology, single-cell genomics, and AI for biological discovery.">
-  <meta name="theme-color" content="#f9f7f2">
+  <meta name="theme-color" content="#f3f8fb">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('jc-theme');
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+      } catch (_) {}
+      var dark = document.documentElement.dataset.theme === 'dark' ||
+        (!document.documentElement.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.querySelector('meta[name="theme-color"]').content = dark ? '#0c1c2a' : '#f3f8fb';
+    })();
+  </script>
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Jenna Collier, PhD | Computational Immunology">
+  <meta property="og:title" content="Translating AI into immunological discoveries | Jenna Collier, PhD">
   <meta property="og:description" content="Research interests at the intersection of immunology, single-cell genomics, and artificial intelligence.">
   <link rel="canonical" href="https://jennacollier.com/">
   <style>
     :root {
-      color-scheme: light; --paper: #f9f7f2; --ink: #203b37; --secondary: #4b5d58;
-      --green: #376a60; --muted: #e3e7de; --line: #d8ddd3; --rust: #a34d3c;
+      color-scheme: light;
+      --paper: #f3f8fb; --ink: #123149; --secondary: #425c70;
+      --green: #146c85; --muted: #dcebf2; --line: #cbdce6; --rust: #2f608b;
+      --visual: #deedf4; --card-bg: #ffffffa8; --button-bg: #173f5d; --button-ink: #ffffff;
+      --art-a: #a4d8e1; --art-b: #3488a9; --art-c: #b9cbed; --art-d: #5b77b2;
+      --art-network: #739bb1; --art-node: #4a8aa4; --art-ink: #245e79; --art-dot: #e9f7fc; --art-second: #485e9d;
       --serif: Georgia, "Times New Roman", serif;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
+    :root[data-theme="dark"] { color-scheme: dark;
+      --paper: #0c1c2a; --ink: #e7f2fb; --secondary: #b4c8d9;
+      --green: #75d2e1; --muted: #1d3b50; --line: #2d465b; --rust: #9bbbe9;
+      --visual: #132c40; --card-bg: #14293a; --button-bg: #8ed4e4; --button-ink: #102e42;
+      --art-a: #9ed6dd; --art-b: #286580; --art-c: #a7b9ec; --art-d: #526ca6;
+      --art-network: #5287a4; --art-node: #7cb8ce; --art-ink: #18425c; --art-dot: #d0f4f6; --art-second: #334d84; }
+    @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { color-scheme: dark;
+      --paper: #0c1c2a; --ink: #e7f2fb; --secondary: #b4c8d9;
+      --green: #75d2e1; --muted: #1d3b50; --line: #2d465b; --rust: #9bbbe9;
+      --visual: #132c40; --card-bg: #14293a; --button-bg: #8ed4e4; --button-ink: #102e42;
+      --art-a: #9ed6dd; --art-b: #286580; --art-c: #a7b9ec; --art-d: #526ca6;
+      --art-network: #5287a4; --art-node: #7cb8ce; --art-ink: #18425c; --art-dot: #d0f4f6; --art-second: #334d84; } }
     *, *::before, *::after {box-sizing:border-box}
     html { scroll-behavior: smooth; }
     body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.65 var(--sans); -webkit-font-smoothing:antialiased; }
@@ -24,7 +51,7 @@
     a:hover { color:var(--rust); }
     a:focus-visible { outline:2px solid var(--rust); outline-offset:5px; border-radius:3px; }
     .wrap { width:min(1120px, calc(100% - 88px)); margin:auto; }
-    .skip { position:absolute; top:0; left:12px; z-index:3; padding:10px; background:white; transform:translateY(-120%); }
+    .skip { position:absolute; top:0; left:12px; z-index:3; padding:10px; background:var(--card-bg); transform:translateY(-120%); }
     .skip:focus {transform:translateY(0)}
     header { display:flex; justify-content:space-between; align-items:center; min-height:88px; border-bottom:1px solid var(--line); gap:26px; }
     .identity { font-size:18px; font-weight:650; color:var(--ink); letter-spacing:-.04em; text-decoration:none; white-space:nowrap; }
@@ -34,13 +61,13 @@
     .hero { display:grid; grid-template-columns: 1.14fr .86fr; gap:60px; padding:86px 0 80px; align-items:center; }
     .eyebrow { margin:0 0 14px; color:var(--rust); text-transform:uppercase; font-size:13px; font-weight:700; letter-spacing:.13em; }
     h1,h2,h3,p { margin:0; }
-    h1 {font:normal clamp(48px,6vw,83px)/.99 var(--serif); letter-spacing:-.06em; max-width:760px; }
+    h1 {font:normal clamp(45px,5.5vw,77px)/1.03 var(--serif); letter-spacing:-.053em; overflow-wrap:normal; max-width:760px; }
     h1 span { color:var(--green); font-weight:400; }
     .intro { max-width:560px; margin:26px 0 0; font-size:17px; color:var(--secondary); line-height:1.8; }
     .hero-links {display:flex; gap:22px; flex-wrap:wrap; align-items:center; margin-top:28px; font-size:13px; font-weight:650}
-    .primary { display:inline-block; text-decoration:none; color:var(--paper); background:var(--ink); padding:11px 18px; border-radius:5px; }
-    .primary:hover { background:var(--green); color:white; }
-    .visual { position:relative; display:flex; align-items:center; justify-content:center; min-width:0; margin:0; padding:16px; background:#e8ece3; border-radius:50% 50% 48% 52%/48% 52% 48% 52%; aspect-ratio:1.04; }
+    .primary { display:inline-block; text-decoration:none; color:var(--button-ink); background:var(--button-bg); padding:11px 18px; border-radius:5px; }
+    .primary:hover { opacity:.88; color:var(--button-ink); }
+    .visual { position:relative; display:flex; align-items:center; justify-content:center; min-width:0; margin:0; padding:16px; background:var(--visual); border-radius:50% 50% 48% 52%/48% 52% 48% 52%; aspect-ratio:1.04; }
     .visual svg { width:100%; height:auto; display:block; overflow:visible; }
     .visual figcaption {position:absolute; bottom:-24px; right:8%; font-size:10px; text-transform:uppercase; letter-spacing:.11em; color:var(--secondary);}
     section {padding:55px 0; border-top:1px solid var(--line); scroll-margin-top:20px}
@@ -48,7 +75,7 @@
     h2 { font:normal clamp(29px,4vw,39px)/1.12 var(--serif); letter-spacing:-.035em; }
     .section-label {font-size:12px; letter-spacing:.10em; text-transform:uppercase; color:var(--green); font-weight:650; white-space:nowrap;}
     .interests {display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:14px;}
-    .card {background:rgba(255,255,255,.36); border:1px solid var(--line); padding:25px 24px 27px; border-radius:7px; min-height:208px;}
+    .card {background:var(--card-bg); border:1px solid var(--line); padding:25px 24px 27px; border-radius:7px; min-height:208px;}
     .card svg {display:block; color:var(--green); height:34px; width:34px; margin-bottom:18px;}
     .card h3 {font:normal 23px/1.18 var(--serif); margin:0 0 10px; letter-spacing:-.02em;}
     .card p {font-size:16px; color:var(--secondary); line-height:1.65;}
@@ -66,6 +93,11 @@
     .degree-title {font-size:15px;font-weight:650;}
     .school {font-size:13px; color:var(--secondary);}
     footer {border-top:1px solid var(--line); padding:24px 0 38px; display:flex; justify-content:space-between; align-items:center; gap:16px; font-size:12px; color:var(--secondary);}
+    .theme-switch { display:flex; align-items:center; gap:6px; font-size:12px; white-space:nowrap; color:var(--secondary); }
+    .theme-switch select {font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:5px; padding:5px 7px;}
+    .theme-switch select:focus-visible {outline:2px solid var(--green); outline-offset:2px;}
+    .header-controls {display:flex; align-items:center; gap:22px; flex-wrap:wrap;}
+    .footer-note {font-size:12px; color:var(--secondary);}
     .footer-links {display:flex; gap:20px; flex-wrap:wrap;}
     @media (max-width:860px) {
       .wrap {width:min(680px,calc(100% - 48px));}
@@ -80,9 +112,9 @@
     @media (max-width:580px) {
       .wrap {width:calc(100% - 38px);}
       header {align-items:flex-start; flex-direction:column; padding:19px 0; min-height:0; gap:11px;}
-      nav {gap:14px 18px; font-size:12px}
+      nav {gap:12px 14px; font-size:12px} .header-controls {gap:12px;}
       .hero {grid-template-columns:1fr; padding:48px 0 53px; gap:30px;}
-      h1 {font-size:clamp(45px,12.5vw,68px);}
+      h1 {font-size:clamp(37px,10.6vw,60px); letter-spacing:-.045em;}
       .hero .visual {width:min(86%,320px); margin:0 auto;}
       .visual figcaption {bottom:-16px;font-size:9px;}
       .hero-links {margin-top:22px; gap:18px;}
@@ -103,20 +135,21 @@
   <div class="wrap">
     <header>
       <a class="identity" href="#top" aria-label="Jenna Collier home">Jenna Collier<span>, PhD</span></a>
-      <nav aria-label="Main navigation">
+      <div class="header-controls"><nav aria-label="Main navigation">
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
         <a href="#about">About</a>
         <a href="https://github.com/JennaCollier">GitHub</a>
         <a href="https://www.linkedin.com/in/jennalynncollier">LinkedIn</a>
       </nav>
+      <label class="theme-switch" for="theme-select">Theme <select id="theme-select" aria-label="Color theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
     </header>
     <main id="main">
       <div class="hero" id="top">
         <div>
           <p class="eyebrow">Computational immunology &amp; AI</p>
-          <h1>Understanding the <span>immune system</span> through data.</h1>
-          <p class="intro">I'm a principal applied AI immunologist at Genentech, trained in experimental immunology and pathology. My research interests bring together computational biology and artificial intelligence to understand how immune cells function in health and disease.</p>
+          <h1>Translating AI into <span>immunological discoveries</span></h1>
+          <p class="intro">I'm a principal AI immunologist at Genentech, trained in experimental immunology and pathology. My research interests bring together computational biology and artificial intelligence to understand how immune cells function in health and disease.</p>
           <div class="hero-links">
             <a class="primary" href="#research">Research interests</a>
             <a href="#publications">Selected publications</a>
@@ -126,33 +159,33 @@
           <svg viewBox="0 0 410 375" role="img" aria-labelledby="art-title">
             <title id="art-title">Abstract cellular and molecular network illustration</title>
             <defs>
-              <radialGradient id="cell" cx="36%" cy="31%" r="74%"><stop offset="0%" stop-color="#a9c6af"/><stop offset="100%" stop-color="#457a6a"/></radialGradient>
-              <radialGradient id="cell2" cx="32%" cy="28%" r="77%"><stop offset="0%" stop-color="#ebc3a7"/><stop offset="100%" stop-color="#bd7962"/></radialGradient>
-              <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#507e6c" opacity=".32"/></pattern>
+              <radialGradient id="cell" cx="36%" cy="31%" r="74%"><stop offset="0%" stop-color="var(--art-a)"/><stop offset="100%" stop-color="var(--art-b)"/></radialGradient>
+              <radialGradient id="cell2" cx="32%" cy="28%" r="77%"><stop offset="0%" stop-color="var(--art-c)"/><stop offset="100%" stop-color="var(--art-d)"/></radialGradient>
+              <pattern id="dots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="var(--art-network)" opacity=".32"/></pattern>
             </defs>
             <ellipse cx="206" cy="186" rx="178" ry="150" fill="url(#dots)" />
-            <g fill="none" stroke="#8a9d88" stroke-width="1.1" opacity=".76">
+            <g fill="none" stroke="var(--art-network)" stroke-width="1.1" opacity=".76">
               <path d="M54 95L133 145 195 84 287 96 341 176 272 220 322 292 228 315 147 272 70 231 133 145 272 220 195 84 228 315"/>
               <path d="M133 145L147 272 287 96M70 231L195 84 341 176M54 95L70 231M147 272L322 292" stroke-dasharray="3 6"/>
             </g>
-            <g stroke="#638e7c" fill="#f9f7f2" stroke-width="1.6">
+            <g stroke="var(--art-node)" fill="var(--paper)" stroke-width="1.6">
               <circle cx="54" cy="95" r="6"/><circle cx="195" cy="84" r="8"/><circle cx="287" cy="96" r="5"/><circle cx="341" cy="176" r="5"/><circle cx="70" cy="231" r="8"/><circle cx="147" cy="272" r="6"/><circle cx="228" cy="315" r="5"/><circle cx="322" cy="292" r="7"/>
             </g>
             <g>
-              <circle cx="136" cy="144" r="67" fill="#4e8170" opacity=".12"/>
-              <path d="M94 107C105 89 132 80 153 89C180 91 196 115 196 142C200 170 175 190 151 199C125 209 96 194 84 173C70 155 76 125 94 107Z" fill="url(#cell)" stroke="#386e61" stroke-width="1.2"/>
-              <path d="M105 116C113 107 129 110 137 119C150 116 165 125 165 140C169 157 155 170 140 170C124 178 109 168 107 151C96 139 98 126 105 116Z" fill="#29594d" opacity=".75"/>
-              <g fill="#edf0d9" opacity=".85"><circle cx="110" cy="100" r="3"/><circle cx="174" cy="121" r="4"/><circle cx="92" cy="148" r="2.8"/><circle cx="149" cy="185" r="3.6"/><circle cx="183" cy="153" r="2.8"/><circle cx="113" cy="180" r="2"/></g>
+              <circle cx="136" cy="144" r="67" fill="var(--art-node)" opacity=".12"/>
+              <path d="M94 107C105 89 132 80 153 89C180 91 196 115 196 142C200 170 175 190 151 199C125 209 96 194 84 173C70 155 76 125 94 107Z" fill="url(#cell)" stroke="var(--art-ink)" stroke-width="1.2"/>
+              <path d="M105 116C113 107 129 110 137 119C150 116 165 125 165 140C169 157 155 170 140 170C124 178 109 168 107 151C96 139 98 126 105 116Z" fill="var(--art-ink)" opacity=".75"/>
+              <g fill="var(--art-dot)" opacity=".85"><circle cx="110" cy="100" r="3"/><circle cx="174" cy="121" r="4"/><circle cx="92" cy="148" r="2.8"/><circle cx="149" cy="185" r="3.6"/><circle cx="183" cy="153" r="2.8"/><circle cx="113" cy="180" r="2"/></g>
             </g>
             <g>
-              <circle cx="274" cy="222" r="57" fill="#bf806c" opacity=".13"/>
-              <path d="M247 178C268 170 294 173 311 188C331 203 332 225 321 246C309 270 279 287 255 274C233 269 218 251 218 229C215 205 230 187 247 178Z" fill="url(#cell2)" stroke="#ad6d58" stroke-width="1.2"/>
-              <path d="M249 204C258 192 277 192 287 201C305 198 311 212 305 226C307 240 293 254 279 249C268 260 249 253 244 238C232 226 238 211 249 204Z" fill="#9b5e51" opacity=".72"/>
-              <g fill="#f8e7cf" opacity=".91"><circle cx="255" cy="188" r="3"/><circle cx="308" cy="201" r="2.7"/><circle cx="321" cy="226" r="3"/><circle cx="255" cy="260" r="3"/><circle cx="292" cy="268" r="3.5"/></g>
+              <circle cx="274" cy="222" r="57" fill="var(--art-second)" opacity=".13"/>
+              <path d="M247 178C268 170 294 173 311 188C331 203 332 225 321 246C309 270 279 287 255 274C233 269 218 251 218 229C215 205 230 187 247 178Z" fill="url(#cell2)" stroke="var(--art-second)" stroke-width="1.2"/>
+              <path d="M249 204C258 192 277 192 287 201C305 198 311 212 305 226C307 240 293 254 279 249C268 260 249 253 244 238C232 226 238 211 249 204Z" fill="var(--art-second)" opacity=".72"/>
+              <g fill="var(--art-dot)" opacity=".91"><circle cx="255" cy="188" r="3"/><circle cx="308" cy="201" r="2.7"/><circle cx="321" cy="226" r="3"/><circle cx="255" cy="260" r="3"/><circle cx="292" cy="268" r="3.5"/></g>
             </g>
-            <g fill="#b86f58"><circle cx="205" cy="165" r="4"/><circle cx="215" cy="180" r="3"/><circle cx="226" cy="190" r="5"/><circle cx="195" cy="212" r="2.5"/></g>
-            <g stroke="#547d70" stroke-width="1.3" fill="none"><path d="M204 126l-9-10m9 10l13-5m-13 5l1-16M192 242l-10 9m10-9l9 12m-9-12l-1-13M315 128l9-7m-9 7l8 13m-8-13l-11 1"/></g>
-            <g fill="none" stroke="#c09475" stroke-width=".9"><circle cx="206" cy="186" r="170" stroke-dasharray="1 12" opacity=".7"/></g>
+            <g fill="var(--art-second)"><circle cx="205" cy="165" r="4"/><circle cx="215" cy="180" r="3"/><circle cx="226" cy="190" r="5"/><circle cx="195" cy="212" r="2.5"/></g>
+            <g stroke="var(--art-node)" stroke-width="1.3" fill="none"><path d="M204 126l-9-10m9 10l13-5m-13 5l1-16M192 242l-10 9m10-9l9 12m-9-12l-1-13M315 128l9-7m-9 7l8 13m-8-13l-11 1"/></g>
+            <g fill="none" stroke="var(--art-network)" stroke-width=".9"><circle cx="206" cy="186" r="170" stroke-dasharray="1 12" opacity=".7"/></g>
           </svg>
           <figcaption>Illustrative cellular network</figcaption>
         </figure>
@@ -196,7 +229,24 @@
         </div>
       </section>
     </main>
-    <footer><span>© Jenna Collier</span><div class="footer-links"><a href="https://github.com/JennaCollier">GitHub</a><a href="https://www.linkedin.com/in/jennalynncollier">LinkedIn</a></div></footer>
+    <footer><span>© Jenna Collier · <span class="footer-note">Views expressed here are my own.</span></span><div class="footer-links"><a href="https://github.com/JennaCollier">GitHub</a><a href="https://www.linkedin.com/in/jennalynncollier">LinkedIn</a></div></footer>
   </div>
+<script>
+    (function () {
+      var select = document.getElementById('theme-select');
+      var root = document.documentElement;
+      var media = matchMedia('(prefers-color-scheme: dark)');
+      select.value = root.dataset.theme || 'auto';
+      function applyTheme(value) {
+        if (value === 'dark' || value === 'light') root.dataset.theme = value;
+        else delete root.dataset.theme;
+        document.querySelector('meta[name="theme-color"]').content =
+          (root.dataset.theme === 'dark' || (!root.dataset.theme && media.matches)) ? '#0c1c2a' : '#f3f8fb';
+        try { if (value === 'auto') localStorage.removeItem('jc-theme'); else localStorage.setItem('jc-theme', value); } catch (_) {}
+      }
+      select.addEventListener('change', function () { applyTheme(select.value); });
+      if (media.addEventListener) media.addEventListener('change', function () { if (select.value === 'auto') applyTheme('auto'); });
+    })();
+  </script>
 </body>
 </html>
