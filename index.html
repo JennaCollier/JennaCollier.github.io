@@ -154,10 +154,11 @@
         <figure class="visual" aria-label="Conceptual T cell recognition of peptide–MHC amid a signaling network">
           <svg viewBox="0 0 420 420" role="img" aria-labelledby="cell-network-title cell-network-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="cell-network-title">T cell recognition of peptide–MHC</title>
-            <desc id="cell-network-desc">Two stylized cells in a circular network. An alpha-beta T cell receptor engages a peptide presented by the two distal domains of MHC class I, supported by its alpha-3 domain and beta-2-microglobulin. Slow signals travel along the network edges. Schematic, not to scale.</desc>
+            <desc id="cell-network-desc">A stylized T cell and dendritic cell with circular nuclei in a circular network of large translucent nodes. An alpha-beta T cell receptor engages a peptide presented by the two distal domains of MHC class I, supported by its alpha-3 domain and beta-2-microglobulin. Slow signals travel along the network edges. Schematic, not to scale.</desc>
             <defs>
               <clipPath id="network-clip"><circle cx="210" cy="210" r="209"/></clipPath>
               <radialGradient id="cell"><stop offset="0" stop-color="var(--a)" stop-opacity=".8"/><stop offset="1" stop-color="var(--a)" stop-opacity=".15"/></radialGradient>
+              <radialGradient id="cell-dc"><stop offset="0" stop-color="var(--art-c)" stop-opacity=".92"/><stop offset="1" stop-color="var(--a)" stop-opacity=".35"/></radialGradient>
               <radialGradient id="nuc"><stop stop-color="var(--b)"/><stop offset="1" stop-color="var(--b)" stop-opacity=".5"/></radialGradient>
               <radialGradient id="synapse"><stop stop-color="var(--art-dot)" stop-opacity=".9"/><stop offset="1" stop-color="var(--art-dot)" stop-opacity="0"/></radialGradient>
             </defs>
@@ -166,10 +167,34 @@
               <g fill="none" stroke="var(--green)" stroke-width="3.1" stroke-linecap="round"><path class="network-signal" pathLength="100" d="M35 157 L89 65 L170 35 L264 43 L330 91 L384 160 L355 219 L371 295 L288 362" style="--duration:20s;--delay:-2s"/>
 <path class="network-signal" pathLength="100" d="M160 382 L76 316 L39 239 L35 157 L177 87 L287 144 L355 219 L230 278 L214 328" style="--duration:25s;--delay:-8s"/>
 <path class="network-signal" pathLength="100" d="M264 43 L287 144 L330 91 L384 160 L355 219 L230 278 L116 268 L76 316" style="--duration:30s;--delay:-14s"/></g>
-              <g fill="var(--node)"><circle cx="89" cy="65" r="6.3" opacity="0.88"/><circle cx="170" cy="35" r="4.5" opacity="0.66"/><circle cx="264" cy="43" r="7.2" opacity="0.66"/><circle cx="330" cy="91" r="5.4" opacity="0.88"/><circle cx="384" cy="160" r="7.4" opacity="0.66"/><circle cx="355" cy="219" r="5" opacity="0.66"/><circle cx="371" cy="295" r="6.4" opacity="0.88"/><circle cx="288" cy="362" r="7.3" opacity="0.66"/><circle cx="214" cy="328" r="5" opacity="0.66"/><circle cx="160" cy="382" r="6" opacity="0.88"/><circle cx="76" cy="316" r="7.2" opacity="0.66"/><circle cx="39" cy="239" r="5.2" opacity="0.66"/><circle cx="35" cy="157" r="7.2" opacity="0.88"/><circle cx="177" cy="87" r="5" opacity="0.66"/><circle cx="287" cy="144" r="6.3" opacity="0.66"/><circle cx="116" cy="268" r="4.9" opacity="0.88"/><circle cx="230" cy="278" r="6.2" opacity="0.66"/></g>
+              <g fill="var(--node)"><circle cx="89" cy="65" r="34" opacity="0.15"/><circle cx="170" cy="35" r="19" opacity="0.08"/><circle cx="264" cy="43" r="40" opacity="0.29"/><circle cx="330" cy="91" r="23" opacity="0.17"/><circle cx="384" cy="160" r="32" opacity="0.25"/><circle cx="355" cy="219" r="18" opacity="0.1"/><circle cx="371" cy="295" r="37" opacity="0.13"/><circle cx="288" cy="362" r="33" opacity="0.31"/><circle cx="214" cy="328" r="20" opacity="0.12"/><circle cx="160" cy="382" r="28" opacity="0.08"/><circle cx="76" cy="316" r="38" opacity="0.22"/><circle cx="39" cy="239" r="19" opacity="0.32"/><circle cx="35" cy="157" r="34" opacity="0.15"/><circle cx="177" cy="87" r="17" opacity="0.2"/><circle cx="287" cy="144" r="30" opacity="0.09"/><circle cx="116" cy="268" r="22" opacity="0.25"/><circle cx="230" cy="278" r="35" opacity="0.16"/></g>
               <ellipse class="network-glow" cx="210" cy="210" rx="43" ry="39" fill="url(#synapse)"/>
-              <g transform="translate(119 172) scale(.86) translate(-210 -143)"><path fill="url(#cell)" stroke="var(--node)" stroke-width="2" d="M139 139Q129 91 176 72Q219 49 262 78Q298 112 280 150Q286 200 238 213Q192 229 159 196Q129 183 139 139Z"/><path fill="url(#nuc)" d="M166 128Q182 91 218 105Q255 104 251 145Q257 175 225 180Q192 195 169 165Q158 147 166 128Z"/><g fill="var(--node)" opacity=".55"><circle cx="157" cy="103" r="4"/><circle cx="263" cy="119" r="5"/><circle cx="150" cy="175" r="3.5"/><circle cx="232" cy="196" r="4"/></g></g>
-              <g transform="translate(301 248) scale(.86) translate(-210 -143)"><path fill="url(#cell)" stroke="var(--node)" stroke-width="2" d="M139 139Q129 91 176 72Q219 49 262 78Q298 112 280 150Q286 200 238 213Q192 229 159 196Q129 183 139 139Z"/><path fill="url(#nuc)" d="M166 128Q182 91 218 105Q255 104 251 145Q257 175 225 180Q192 195 169 165Q158 147 166 128Z"/><g fill="var(--node)" opacity=".55"><circle cx="157" cy="103" r="4"/><circle cx="263" cy="119" r="5"/><circle cx="150" cy="175" r="3.5"/><circle cx="232" cy="196" r="4"/></g></g>
+              <g transform="translate(119 172) scale(.86) translate(-210 -143)"><path fill="url(#cell)" stroke="var(--node)" stroke-width="2" d="M139 139Q129 91 176 72Q219 49 262 78Q298 112 280 150Q286 200 238 213Q192 229 159 196Q129 183 139 139Z"/><circle class="cell-nucleus" cx="210" cy="143" r="40" fill="url(#nuc)"/><g fill="var(--node)" opacity=".55"><circle cx="157" cy="103" r="4"/><circle cx="263" cy="119" r="5"/><circle cx="150" cy="175" r="3.5"/><circle cx="232" cy="196" r="4"/></g></g>
+              <g class="dendritic-cell" transform="translate(301 248) scale(.86) translate(-210 -143)">
+                <title>Antigen-presenting dendritic cell with membrane projections and a round nucleus</title>
+                <path fill="url(#cell-dc)" stroke="var(--node)" stroke-width="2" stroke-linejoin="round" d="M139 139
+                  C138 126 142 117 153 109
+                  C165 99 150 86 143 74 Q134 59 140 54 Q146 53 151 67
+                  C160 84 169 91 178 89
+                  C186 86 179 70 181 57 Q183 44 188 43 Q194 43 193 57
+                  C192 80 206 85 218 87
+                  C230 84 235 66 247 54 Q258 43 263 48 Q267 53 256 63
+                  C243 77 244 92 256 100
+                  C267 108 280 97 296 90 Q310 84 313 90 Q316 96 297 101
+                  C280 108 270 119 274 132
+                  C280 143 293 141 307 144 Q324 146 323 153 Q321 158 306 154
+                  C291 152 280 161 275 175
+                  C272 187 284 195 292 208 Q298 220 292 224 Q287 226 281 214
+                  C272 197 258 198 248 205
+                  C237 213 247 231 241 242 Q237 250 232 244 Q229 239 231 229
+                  C232 216 221 215 208 214
+                  C196 214 193 227 186 238 Q179 248 174 243 Q171 239 178 226
+                  C187 210 178 203 169 198
+                  C154 193 148 209 137 218 Q126 225 123 219 Q121 213 133 204
+                  C148 190 147 178 140 164 Q133 152 139 139Z"/>
+                <circle class="cell-nucleus" cx="211" cy="143" r="36" fill="url(#nuc)"/>
+                <g fill="var(--node)" opacity=".55"><circle cx="171" cy="108" r="4"/><circle cx="258" cy="122" r="5"/><circle cx="154" cy="165" r="3.5"/><circle cx="233" cy="192" r="4"/><circle cx="264" cy="170" r="3"/></g>
+              </g>
               <!-- Original schematic; domain architecture informed by IMGT's TCR/pMH1 schematic and PDB 1AO7. -->
               <g transform="translate(210 210) rotate(23)" stroke-linejoin="round">
                 <g stroke="var(--art-ink)" stroke-width="1.15">
