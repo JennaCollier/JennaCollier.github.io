@@ -156,6 +156,14 @@
     .intern-art svg {display:block;width:100%;height:auto;max-height:285px;}
     .intern-art figcaption {margin:0!important;padding:10px 16px 12px;border-top:1px solid var(--line);font-size:12px!important;color:var(--secondary);}
     @media (max-width:580px) {.intern-art{margin:18px 0 24px!important}.intern-art svg{max-height:215px}}
+      .post-body {max-width:930px;}
+    .post-heading {display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:34px;margin-bottom:34px;}
+    .post-heading-copy h1 {margin:0;font-size:clamp(36px,4.7vw,54px);}
+    .post-heading .intern-art {margin:0!important;border-radius:14px;box-shadow:0 18px 48px #184c6410;}
+    .post-heading .intern-art svg {max-height:none;}
+    .post-heading .intern-art figcaption {font-size:11px!important;}
+    .post-body>p:not(.post-kicker),.post-body>.intern-opportunity {max-width:690px;margin-left:auto;margin-right:auto;}
+    @media(max-width:680px){.post-heading{grid-template-columns:1fr;gap:22px;margin-bottom:25px}.post-heading .intern-art svg{max-height:220px}.post-heading-copy h1{font-size:clamp(33px,8vw,52px)}}
   </style>
 </head>
 <body>
@@ -177,9 +185,10 @@
     <main id="main" class="blog-main">
   <article class="post-body" aria-labelledby="post-title">
     <a class="post-back" href="/blog/">← All research notes</a>
-    <p class="eyebrow post-kicker"><time datetime="2026-12-24">December 24, 2026</time> · Professional update</p>
-    <h1 id="post-title">2027 Summer Internship: AI and Immunology</h1>
-    <figure class="intern-art">
+    <div class="post-heading">
+      <div class="post-heading-copy"><p class="eyebrow post-kicker"><time datetime="2026-12-24">December 24, 2026</time> · Professional update</p>
+    <h1 id="post-title">2027 Summer Internship: AI and Immunology</h1></div>
+      <figure class="intern-art">
       <svg viewBox="0 0 340 160" role="img" aria-labelledby="intern-art-title intern-art-desc" xmlns="http://www.w3.org/2000/svg">
         <title id="intern-art-title">Summer 2027 internship</title>
         <desc id="intern-art-desc">An ocean-blue calendar marked Summer 2027, flanked by two abstract connection nodes.</desc>
@@ -197,6 +206,7 @@
       </svg>
       <figcaption>2027 summer internship · Systems Biology and AI for Biology Translation</figcaption>
     </figure>
+    </div>
     <p>If you're interested in immunology and AI, I'm looking for a summer intern to join our Systems Biology group within AI for Biology &amp; Translation at Genentech in South San Francisco in 2027.</p>
     <p>The project is about connecting T cell receptor sequencing with single-cell transcriptomics using machine learning. How can we use this information to better understand what immune cells are doing and how that varies across disease?</p>
     <p>I'm looking forward to working with someone curious about both the biology and the computational methods. If that sounds like you, take a look at the posting below!</p>
