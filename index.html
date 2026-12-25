@@ -114,12 +114,10 @@
     .hero .visual {--a:#82bed0;--b:#557ba8;--node:#1e718a; display:grid; place-items:center; aspect-ratio:1; border:1px solid var(--line); border-radius:50%; overflow:hidden; background:radial-gradient(circle at 37% 26%,var(--card-bg),var(--visual)); box-shadow:0 18px 48px #184c6410; padding:0; width:100%;max-width:440px;justify-self:center;}
     .hero .visual svg {width:100%;height:100%;display:block;}
     @media(prefers-color-scheme:dark){.hero .visual{--a:#43899f;--b:#7198c5;--node:#8ed4e4;box-shadow:none;}}
-    .network-signal {stroke-dasharray:1.1 98.9;stroke-dashoffset:0;opacity:.8;display:none;}
+    .signal-dot,.node-flash {pointer-events:none;}
     .network-glow {opacity:.45;}
     @media(prefers-reduced-motion: no-preference){
-      .network-signal {display:inline;animation:signalTravel var(--duration,22s) linear infinite;animation-delay:var(--delay,0s);}
       .network-glow {animation:networkBreath 6s ease-in-out infinite;}
-      @keyframes signalTravel {to{stroke-dashoffset:-100;}}
       @keyframes networkBreath {0%,100%{opacity:.27;}50%{opacity:.65;}}
     }
     @media(max-width:580px){.hero .visual {width:100%;max-width:420px;}}
@@ -154,7 +152,7 @@
         <figure class="visual" aria-label="Conceptual T cell recognition of peptide–MHC amid a signaling network">
           <svg viewBox="0 0 420 420" role="img" aria-labelledby="cell-network-title cell-network-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="cell-network-title">T cell recognition of peptide–MHC</title>
-            <desc id="cell-network-desc">A stylized T cell and dendritic cell with circular nuclei in a circular network of translucent nodes that obscure traveling signals. An alpha-beta T cell receptor engages a peptide presented by the two distal domains of MHC class I, supported by its alpha-3 domain and beta-2-microglobulin. Slow signals travel along the network edges and both cells move gently about their contact. Schematic, not to scale.</desc>
+            <desc id="cell-network-desc">A stylized T cell and dendritic cell with circular nuclei in a circular network of translucent nodes that obscure traveling signals. An alpha-beta T cell receptor engages a peptide presented by the two distal domains of MHC class I, supported by its alpha-3 domain and beta-2-microglobulin. Intermittent circular signals travel rapidly along the network edges, with their nodes briefly lighting up on entry and exit. Both cells move gently about their contact. Schematic, not to scale.</desc>
             <defs>
               <clipPath id="network-clip"><circle cx="210" cy="210" r="209"/></clipPath>
               <mask id="signal-occlusion" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="420" height="420" style="mask-type:luminance"><rect width="420" height="420" fill="white"/><g fill="black"><circle cx="89" cy="65" r="17"/><circle cx="170" cy="35" r="9.5"/><circle cx="264" cy="43" r="20"/><circle cx="330" cy="91" r="11.5"/><circle cx="384" cy="160" r="16"/><circle cx="355" cy="219" r="9"/><circle cx="371" cy="295" r="18.5"/><circle cx="288" cy="362" r="16.5"/><circle cx="214" cy="328" r="10"/><circle cx="160" cy="382" r="14"/><circle cx="76" cy="316" r="19"/><circle cx="39" cy="239" r="9.5"/><circle cx="35" cy="157" r="17"/><circle cx="177" cy="87" r="8.5"/><circle cx="287" cy="144" r="15"/><circle cx="116" cy="268" r="11"/><circle cx="230" cy="278" r="17.5"/></g></mask>
@@ -165,10 +163,9 @@
             </defs>
             <g clip-path="url(#network-clip)">
               <path class="network-edges" mask="url(#signal-occlusion)" d="M89 65L170 35 M89 65L35 157 M89 65L177 87 M170 35L177 87 M170 35L264 43 M264 43L177 87 M264 43L330 91 M264 43L287 144 M330 91L287 144 M330 91L384 160 M384 160L355 219 M355 219L371 295 M384 160L287 144 M287 144L355 219 M371 295L288 362 M288 362L214 328 M288 362L230 278 M214 328L160 382 M214 328L230 278 M160 382L76 316 M76 316L116 268 M76 316L39 239 M39 239L116 268 M39 239L35 157 M35 157L177 87 M177 87L287 144 M116 268L230 278 M230 278L355 219" fill="none" stroke="var(--node)" stroke-width="1.35" opacity=".32"/>
-              <g class="signal-layer" mask="url(#signal-occlusion)" fill="none" stroke="var(--green)" stroke-width="3.1" stroke-linecap="round"><path class="network-signal" pathLength="100" d="M35 157 L89 65 L170 35 L264 43 L330 91 L384 160 L355 219 L371 295 L288 362" style="--duration:20s;--delay:-2s"/>
-<path class="network-signal" pathLength="100" d="M160 382 L76 316 L39 239 L35 157 L177 87 L287 144 L355 219 L230 278 L214 328" style="--duration:25s;--delay:-8s"/>
-<path class="network-signal" pathLength="100" d="M264 43 L287 144 L330 91 L384 160 L355 219 L230 278 L116 268 L76 316" style="--duration:30s;--delay:-14s"/></g>
+              <g class="signal-layer" mask="url(#signal-occlusion)" aria-hidden="true"><circle class="signal-dot" cx="0" cy="0" r="3.4" fill="var(--green)" opacity="0"/><circle class="signal-dot" cx="0" cy="0" r="3.4" fill="var(--green)" opacity="0"/><circle class="signal-dot" cx="0" cy="0" r="3.4" fill="var(--green)" opacity="0"/><circle class="signal-dot" cx="0" cy="0" r="3.4" fill="var(--green)" opacity="0"/><circle class="signal-dot" cx="0" cy="0" r="3.4" fill="var(--green)" opacity="0"/></g>
               <g class="network-nodes" fill="var(--node)"><circle cx="89" cy="65" r="17" opacity="0.32" /><circle cx="170" cy="35" r="9.5" opacity="0.17" /><circle cx="264" cy="43" r="20" opacity="0.56" /><circle cx="330" cy="91" r="11.5" opacity="0.43" /><circle cx="384" cy="160" r="16" opacity="0.48" /><circle cx="355" cy="219" r="9" opacity="0.24" /><circle cx="371" cy="295" r="18.5" opacity="0.29" /><circle cx="288" cy="362" r="16.5" opacity="0.58" /><circle cx="214" cy="328" r="10" opacity="0.22" /><circle cx="160" cy="382" r="14" opacity="0.19" /><circle cx="76" cy="316" r="19" opacity="0.45" /><circle cx="39" cy="239" r="9.5" opacity="0.52" /><circle cx="35" cy="157" r="17" opacity="0.28" /><circle cx="177" cy="87" r="8.5" opacity="0.38" /><circle cx="287" cy="144" r="15" opacity="0.2" /><circle cx="116" cy="268" r="11" opacity="0.46" /><circle cx="230" cy="278" r="17.5" opacity="0.34" /></g>
+              <g class="node-flashes" aria-hidden="true"><circle class="node-flash" data-node="0" cx="89" cy="65" r="17" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="1" cx="170" cy="35" r="9.5" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="2" cx="264" cy="43" r="20" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="3" cx="330" cy="91" r="11.5" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="4" cx="384" cy="160" r="16" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="5" cx="355" cy="219" r="9" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="6" cx="371" cy="295" r="18.5" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="7" cx="288" cy="362" r="16.5" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="8" cx="214" cy="328" r="10" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="9" cx="160" cy="382" r="14" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="10" cx="76" cy="316" r="19" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="11" cx="39" cy="239" r="9.5" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="12" cx="35" cy="157" r="17" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="13" cx="177" cy="87" r="8.5" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="14" cx="287" cy="144" r="15" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="15" cx="116" cy="268" r="11" fill="var(--green)" opacity="0"/><circle class="node-flash" data-node="16" cx="230" cy="278" r="17.5" fill="var(--green)" opacity="0"/></g>
               <ellipse class="network-glow" cx="210" cy="210" rx="43" ry="39" fill="url(#synapse)"/>
               <g class="cell-wiggle t-cell-wiggle"><animateTransform class="native-cell-motion" attributeName="transform" type="rotate" values="0 169 192;6 169 192;-6 169 192;0 169 192" keyTimes="0;.25;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="4.8s" begin="indefinite" repeatCount="indefinite"/><g transform="translate(119 172) scale(.86) translate(-210 -143)"><path fill="url(#cell)" stroke="var(--node)" stroke-width="2" d="M139 139Q129 91 176 72Q219 49 262 78Q298 112 280 150Q286 200 238 213Q192 229 159 196Q129 183 139 139Z"/><circle class="cell-nucleus" cx="210" cy="143" r="40" fill="url(#nuc)"/><g class="intracellular-clusters" fill="var(--node)" opacity=".55"><g><circle cx="160" cy="100" r="3.7"/><circle cx="168" cy="106" r="3.1"/><circle cx="156" cy="109" r="2.3"/><circle cx="166" cy="115" r="2.8"/></g><g><circle cx="256" cy="110" r="3.5"/><circle cx="264" cy="116" r="2.5"/><circle cx="253" cy="119" r="2.7"/><circle cx="259" cy="125" r="2"/></g><g><circle cx="234" cy="193" r="3.8"/><circle cx="244" cy="189" r="2.6"/><circle cx="246" cy="198" r="2.4"/><circle cx="235" cy="201" r="2.1"/></g></g></g></g>
               <g class="cell-wiggle dc-wiggle"><animateTransform class="native-cell-motion" attributeName="transform" type="rotate" values="0 251 227;-5.4 251 227;5.4 251 227;0 251 227" keyTimes="0;.25;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="5.6s" begin="indefinite" repeatCount="indefinite"/><g class="dendritic-cell" transform="translate(301 248) scale(.86) translate(-210 -143)">
@@ -253,10 +250,10 @@
       <section id="about" aria-labelledby="about-title">
         <div class="section-head"><h2 id="about-title">Scientific background</h2><span class="section-label">About me</span></div>
         <div class="bio-grid">
-          <p>My doctoral research investigated how PD-1 shapes T cell function and autoimmune responses. Before my PhD, I worked in biologics discovery at Amgen, focusing on molecular biology and tissue culture. I combine a foundation in experimental biology with computational and statistical approaches to ask questions about immune biology. <a href="https://dash.harvard.edu/entities/publication/63030910-5a1b-4163-a955-d6286619fd1f">Read my doctoral thesis</a>.</p>
+          <p>My doctoral research investigated how PD-1 shapes T cell function and autoimmune responses. Before my PhD, I spent nearly two years as a research assistant in Amgen’s Immunology Discovery department. I combine a foundation in experimental biology with computational and statistical approaches to ask questions about immune biology. <a href="https://dash.harvard.edu/entities/publication/63030910-5a1b-4163-a955-d6286619fd1f">Read my doctoral thesis</a>.</p>
           <div class="degrees">
             <div><div class="degree-title">PhD, Immunology</div><div class="school">Harvard University</div></div>
-            <div><div class="degree-title">Biologics Discovery Intern</div><div class="school">Amgen</div></div>
+            <div><div class="degree-title">Research Assistant, Immunology Discovery</div><div class="school">Amgen</div></div>
           </div>
         </div>
       </section>
@@ -295,6 +292,98 @@
       syncMotion();
       if (motion.addEventListener) motion.addEventListener('change', syncMotion);
       else if (motion.addListener) motion.addListener(syncMotion);
+    })();
+  </script>
+  <script>
+    (function(){
+      var svg = document.querySelector('.hero .visual svg');
+      if (!svg) return;
+      var media = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var nodes = Array.from(svg.querySelectorAll('.network-nodes circle')).map(function(el){
+        return {x:+el.getAttribute('cx'), y:+el.getAttribute('cy'), r:+el.getAttribute('r'), neighbors:[], flashAt:-Infinity};
+      });
+      var flashes = Array.from(svg.querySelectorAll('.node-flash'));
+      var pool = Array.from(svg.querySelectorAll('.signal-dot')).map(function(el){return {el:el, active:false};});
+      var index = {};
+      nodes.forEach(function(n,i){index[n.x+','+n.y]=i;});
+      var edgeText=svg.querySelector('.network-edges').getAttribute('d');
+      var edgePattern=/M([\d.]+) ([\d.]+)L([\d.]+) ([\d.]+)/g, match;
+      while ((match=edgePattern.exec(edgeText))) {
+        var a=index[+match[1]+','+(+match[2])], b=index[+match[3]+','+(+match[4])];
+        if (a!==undefined && b!==undefined) {nodes[a].neighbors.push(b);nodes[b].neighbors.push(a);}
+      }
+      var frameId=0,nextStart=0;
+      function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+      function random(min,max){return min+Math.random()*(max-min);}
+      function launch(now){
+        var p=pool.find(function(p){return !p.active;});
+        if(!p)return;
+        var path=[Math.floor(Math.random()*nodes.length)];
+        var length=2+Math.floor(Math.random()*3);
+        for(var i=0;i<length;i++){
+          var candidates=nodes[path[path.length-1]].neighbors.filter(function(n){return path.indexOf(n)<0;});
+          if(!candidates.length)break;
+          path.push(pick(candidates));
+        }
+        if(path.length<2)return;
+        var time=0,segments=[],events=[],speed=random(185,285);
+        for(var j=0;j<path.length-1;j++){
+          var ai=path[j],bi=path[j+1],from=nodes[ai],to=nodes[bi];
+          var dist=Math.hypot(to.x-from.x,to.y-from.y), duration=1000*dist/speed;
+          events.push({at:time+1000*from.r/speed,node:ai});
+          events.push({at:time+duration-1000*to.r/speed,node:bi});
+          segments.push({from:from,to:to,start:time,end:time+duration});
+          time+=duration+random(55,110);
+        }
+        events.sort(function(a,b){return a.at-b.at;});
+        p.active=true;p.start=now;p.end=time;p.segments=segments;p.events=events;p.eventIndex=0;
+      }
+      function tick(now){
+        if(media.matches || document.hidden){frameId=0;clear();return;}
+        if(now>=nextStart){
+          launch(now);
+          // Irregular firing, with occasional close succession and quiet gaps.
+          var roll=Math.random();
+          nextStart=now+(roll<.20?random(220,460):roll<.82?random(650,1450):random(1700,2800));
+        }
+        pool.forEach(function(p){
+          if(!p.active)return;
+          var t=now-p.start;
+          while(p.eventIndex<p.events.length && p.events[p.eventIndex].at<=t){
+            var n=nodes[p.events[p.eventIndex++].node];
+            if(now-n.flashAt>130)n.flashAt=now;
+          }
+          if(t>=p.end){p.active=false;p.el.setAttribute('opacity','0');return;}
+          var seg=p.segments.find(function(s){return t>=s.start&&t<=s.end;});
+          if(!seg){p.el.setAttribute('opacity','0');return;}
+          var f=Math.max(0,Math.min(1,(t-seg.start)/(seg.end-seg.start)));
+          p.el.setAttribute('cx',(seg.from.x+(seg.to.x-seg.from.x)*f).toFixed(2));
+          p.el.setAttribute('cy',(seg.from.y+(seg.to.y-seg.from.y)*f).toFixed(2));
+          p.el.setAttribute('opacity','1');
+        });
+        nodes.forEach(function(n,i){
+          var age=now-n.flashAt, strength=age>=0&&age<255? .72*Math.pow(1-age/255,1.65):0;
+          if(flashes[i])flashes[i].setAttribute('opacity',strength.toFixed(3));
+        });
+        frameId=requestAnimationFrame(tick);
+      }
+      function clear(){
+        pool.forEach(function(p){p.active=false;p.el.setAttribute('opacity','0');});
+        nodes.forEach(function(n){n.flashAt=-Infinity;});
+        flashes.forEach(function(el){el.setAttribute('opacity','0');});
+      }
+      function sync(){
+        if(frameId)cancelAnimationFrame(frameId);
+        frameId=0;clear();
+        if(!media.matches&&!document.hidden){
+          nextStart=performance.now()+random(150,400);
+          frameId=requestAnimationFrame(tick);
+        }
+      }
+      if(media.addEventListener)media.addEventListener('change',sync);
+      else if(media.addListener)media.addListener(sync);
+      document.addEventListener('visibilitychange',sync);
+      sync();
     })();
   </script>
   <!-- Cloudflare Web Analytics -->
