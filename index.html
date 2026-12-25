@@ -116,15 +116,9 @@
     @media(prefers-color-scheme:dark){.hero .visual{--a:#43899f;--b:#7198c5;--node:#8ed4e4;box-shadow:none;}}
     .network-signal {stroke-dasharray:1.1 98.9;stroke-dashoffset:0;opacity:.8;display:none;}
     .network-glow {opacity:.45;}
-    .cell-wiggle {transform-box:view-box;}
-    .t-cell-wiggle {transform-origin:169px 192px;}
-    .dc-wiggle {transform-origin:251px 227px;}
     @media(prefers-reduced-motion: no-preference){
       .network-signal {display:inline;animation:signalTravel var(--duration,22s) linear infinite;animation-delay:var(--delay,0s);}
       .network-glow {animation:networkBreath 6s ease-in-out infinite;}
-      .t-cell-wiggle {animation:cellWiggle 7.5s ease-in-out infinite;}
-      .dc-wiggle {animation:cellWiggle 9s ease-in-out infinite reverse;animation-delay:-2s;}
-      @keyframes cellWiggle {0%,100% {transform:rotate(-1.6deg) scale(1.003,.995);}50% {transform:rotate(1.6deg) scale(.995,1.005);}}
       @keyframes signalTravel {to{stroke-dashoffset:-100;}}
       @keyframes networkBreath {0%,100%{opacity:.27;}50%{opacity:.65;}}
     }
@@ -176,8 +170,8 @@
 <path class="network-signal" pathLength="100" d="M264 43 L287 144 L330 91 L384 160 L355 219 L230 278 L116 268 L76 316" style="--duration:30s;--delay:-14s"/></g>
               <g class="network-nodes" fill="var(--node)" opacity=".39"><circle cx="89" cy="65" r="17"/><circle cx="170" cy="35" r="9.5"/><circle cx="264" cy="43" r="20"/><circle cx="330" cy="91" r="11.5"/><circle cx="384" cy="160" r="16"/><circle cx="355" cy="219" r="9"/><circle cx="371" cy="295" r="18.5"/><circle cx="288" cy="362" r="16.5"/><circle cx="214" cy="328" r="10"/><circle cx="160" cy="382" r="14"/><circle cx="76" cy="316" r="19"/><circle cx="39" cy="239" r="9.5"/><circle cx="35" cy="157" r="17"/><circle cx="177" cy="87" r="8.5"/><circle cx="287" cy="144" r="15"/><circle cx="116" cy="268" r="11"/><circle cx="230" cy="278" r="17.5"/></g>
               <ellipse class="network-glow" cx="210" cy="210" rx="43" ry="39" fill="url(#synapse)"/>
-              <g class="cell-wiggle t-cell-wiggle"><g transform="translate(119 172) scale(.86) translate(-210 -143)"><path fill="url(#cell)" stroke="var(--node)" stroke-width="2" d="M139 139Q129 91 176 72Q219 49 262 78Q298 112 280 150Q286 200 238 213Q192 229 159 196Q129 183 139 139Z"/><circle class="cell-nucleus" cx="210" cy="143" r="40" fill="url(#nuc)"/><g class="intracellular-clusters" fill="var(--node)" opacity=".55"><g><circle cx="160" cy="100" r="3.7"/><circle cx="168" cy="106" r="3.1"/><circle cx="156" cy="109" r="2.3"/><circle cx="166" cy="115" r="2.8"/></g><g><circle cx="256" cy="110" r="3.5"/><circle cx="264" cy="116" r="2.5"/><circle cx="253" cy="119" r="2.7"/><circle cx="259" cy="125" r="2"/></g><g><circle cx="234" cy="193" r="3.8"/><circle cx="244" cy="189" r="2.6"/><circle cx="246" cy="198" r="2.4"/><circle cx="235" cy="201" r="2.1"/></g></g></g></g>
-              <g class="cell-wiggle dc-wiggle"><g class="dendritic-cell" transform="translate(301 248) scale(.86) translate(-210 -143)">
+              <g class="cell-wiggle t-cell-wiggle"><animateTransform class="native-cell-motion" attributeName="transform" type="rotate" values="0 169 192;6 169 192;-6 169 192;0 169 192" keyTimes="0;.25;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="4.8s" begin="indefinite" repeatCount="indefinite"/><g transform="translate(119 172) scale(.86) translate(-210 -143)"><path fill="url(#cell)" stroke="var(--node)" stroke-width="2" d="M139 139Q129 91 176 72Q219 49 262 78Q298 112 280 150Q286 200 238 213Q192 229 159 196Q129 183 139 139Z"/><circle class="cell-nucleus" cx="210" cy="143" r="40" fill="url(#nuc)"/><g class="intracellular-clusters" fill="var(--node)" opacity=".55"><g><circle cx="160" cy="100" r="3.7"/><circle cx="168" cy="106" r="3.1"/><circle cx="156" cy="109" r="2.3"/><circle cx="166" cy="115" r="2.8"/></g><g><circle cx="256" cy="110" r="3.5"/><circle cx="264" cy="116" r="2.5"/><circle cx="253" cy="119" r="2.7"/><circle cx="259" cy="125" r="2"/></g><g><circle cx="234" cy="193" r="3.8"/><circle cx="244" cy="189" r="2.6"/><circle cx="246" cy="198" r="2.4"/><circle cx="235" cy="201" r="2.1"/></g></g></g></g>
+              <g class="cell-wiggle dc-wiggle"><animateTransform class="native-cell-motion" attributeName="transform" type="rotate" values="0 251 227;-5.4 251 227;5.4 251 227;0 251 227" keyTimes="0;.25;.75;1" calcMode="spline" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1" dur="5.6s" begin="indefinite" repeatCount="indefinite"/><g class="dendritic-cell" transform="translate(301 248) scale(.86) translate(-210 -143)">
                 <title>Antigen-presenting dendritic cell with membrane projections and a round nucleus</title>
                 <path fill="url(#cell-dc)" stroke="var(--node)" stroke-width="2" stroke-linejoin="round" d="M139 139
                   C138 126 142 117 153 109
@@ -282,6 +276,25 @@
         }
       });
     } catch (_) {}
+  </script>
+  <script>
+    (function(){
+      var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      var animations = Array.from(document.querySelectorAll('.native-cell-motion'));
+      var active = false;
+      function syncMotion(){
+        if (!motion.matches && !active) {
+          animations.forEach(function(a){ if(typeof a.beginElement === 'function') a.beginElement(); });
+          active = true;
+        } else if(motion.matches && active) {
+          animations.forEach(function(a){ if(typeof a.endElement === 'function') a.endElement(); });
+          active = false;
+        }
+      }
+      syncMotion();
+      if (motion.addEventListener) motion.addEventListener('change', syncMotion);
+      else if (motion.addListener) motion.addListener(syncMotion);
+    })();
   </script>
   <!-- Cloudflare Web Analytics -->
   <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"10b6f781d5c6426ba23884c2e71a48b4"}'></script>
