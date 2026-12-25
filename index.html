@@ -152,7 +152,7 @@
         <figure class="visual" aria-label="Conceptual T cell recognition of peptide–MHC amid a signaling network">
           <svg viewBox="0 0 420 420" role="img" aria-labelledby="cell-network-title cell-network-desc" xmlns="http://www.w3.org/2000/svg">
             <title id="cell-network-title">T cell recognition of peptide–MHC</title>
-            <desc id="cell-network-desc">A stylized T cell and dendritic cell with circular nuclei in a circular network of translucent nodes that obscure traveling signals. An alpha-beta T cell receptor engages a peptide presented by the two distal domains of MHC class I, supported by its alpha-3 domain and beta-2-microglobulin. Intermittent circular signals travel rapidly along the network edges, with their nodes briefly lighting up on entry and exit. Both cells move gently about their contact. Schematic, not to scale.</desc>
+            <desc id="cell-network-desc">A stylized T cell and dendritic cell with circular nuclei in a circular network of translucent nodes that obscure traveling signals. An alpha-beta T cell receptor engages a peptide presented by the two distal domains of MHC class I, supported by its alpha-3 domain and beta-2-microglobulin. Intermittent circular signals travel gently along the network edges, with their nodes briefly lighting up on entry and exit. Both cells move gently about their contact. Schematic, not to scale.</desc>
             <defs>
               <clipPath id="network-clip"><circle cx="210" cy="210" r="209"/></clipPath>
               <mask id="signal-occlusion" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="420" height="420" style="mask-type:luminance"><rect width="420" height="420" fill="white"/><g fill="black"><circle cx="89" cy="65" r="17"/><circle cx="170" cy="35" r="9.5"/><circle cx="264" cy="43" r="20"/><circle cx="330" cy="91" r="11.5"/><circle cx="384" cy="160" r="16"/><circle cx="355" cy="219" r="9"/><circle cx="371" cy="295" r="18.5"/><circle cx="288" cy="362" r="16.5"/><circle cx="214" cy="328" r="10"/><circle cx="160" cy="382" r="14"/><circle cx="76" cy="316" r="19"/><circle cx="39" cy="239" r="9.5"/><circle cx="35" cy="157" r="17"/><circle cx="177" cy="87" r="8.5"/><circle cx="287" cy="144" r="15"/><circle cx="116" cy="268" r="11"/><circle cx="230" cy="278" r="17.5"/></g></mask>
@@ -326,7 +326,7 @@
           path.push(pick(candidates));
         }
         if(path.length<2)return;
-        var time=0,segments=[],events=[],speed=random(185,285);
+        var time=0,segments=[],events=[],speed=random(62,95);
         for(var j=0;j<path.length-1;j++){
           var ai=path[j],bi=path[j+1],from=nodes[ai],to=nodes[bi];
           var dist=Math.hypot(to.x-from.x,to.y-from.y), duration=1000*dist/speed;
