@@ -164,26 +164,27 @@
     .post-heading .intern-art figcaption {font-size:11px!important;}
     .post-body>p:not(.post-kicker),.post-body>.intern-opportunity {max-width:690px;margin-left:auto;margin-right:auto;}
     @media(max-width:680px){.post-heading{grid-template-columns:1fr;gap:22px;margin-bottom:25px}.post-heading .intern-art svg{max-height:220px}.post-heading-copy h1{font-size:clamp(33px,8vw,52px)}}
-    /* Shared identity and softly defocused ocean-color bokeh. */
-    :root { --bokeh-a: rgba(74,156,184,.105); --bokeh-b: rgba(93,130,191,.085); --bokeh-c: rgba(113,200,203,.09); }
-    @media(prefers-color-scheme:dark){ :root { --bokeh-a: rgba(66,150,181,.115); --bokeh-b: rgba(91,132,198,.09); --bokeh-c: rgba(76,178,189,.085); } }
+    /* Shared identity and layered, translucent ocean-color ovals. */
+    :root { --bokeh-a: rgba(74,156,184,.10); --bokeh-b: rgba(93,130,191,.085); --bokeh-c: rgba(113,200,203,.105); }
+    @media(prefers-color-scheme:dark){ :root { --bokeh-a: rgba(66,150,181,.115); --bokeh-b: rgba(91,132,198,.095); --bokeh-c: rgba(76,178,189,.105); } }
     body {
       background-image:
-        radial-gradient(circle, var(--bokeh-a) 0 35%, transparent 72%),
-        radial-gradient(circle, var(--bokeh-b) 0 30%, transparent 72%),
-        radial-gradient(circle, var(--bokeh-c) 0 38%, transparent 74%),
-        radial-gradient(circle, var(--bokeh-a) 0 29%, transparent 72%),
-        radial-gradient(circle, var(--bokeh-b) 0 35%, transparent 72%),
-        radial-gradient(circle, var(--bokeh-c) 0 34%, transparent 74%),
-        radial-gradient(circle, var(--bokeh-b) 0 30%, transparent 72%);
-      background-size: 280px 280px, 132px 132px, 350px 350px, 175px 175px, 240px 240px, 300px 300px, 130px 130px;
-      background-position: -95px 135px, 52% 60px, calc(100% + 120px) 245px, 12% 740px, calc(100% + 60px) 920px, -135px 1250px, 78% 1550px;
+        radial-gradient(ellipse closest-side, var(--bokeh-a) 98%, transparent 100%),
+        radial-gradient(ellipse closest-side, var(--bokeh-b) 98%, transparent 100%),
+        radial-gradient(ellipse closest-side, var(--bokeh-c) 98%, transparent 100%),
+        radial-gradient(ellipse closest-side, var(--bokeh-b) 98%, transparent 100%),
+        radial-gradient(ellipse closest-side, var(--bokeh-a) 98%, transparent 100%),
+        radial-gradient(ellipse closest-side, var(--bokeh-c) 98%, transparent 100%);
+      background-size: min(76vw,980px) 620px, min(68vw,860px) 510px, min(81vw,1050px) 580px, min(78vw,920px) 680px, min(69vw,870px) 720px, min(75vw,950px) 620px;
+      background-position: right -220px top -205px, right -140px top 35px, right 80px top -260px, left -350px top 570px, left -245px top 820px, right -280px top 1230px;
       background-repeat:no-repeat;
     }
+    /* Keep exactly the same backdrop on every public page. */
+    .blog-hero::before,.post-body::before {display:none;}
     header { flex-wrap:wrap; column-gap:24px; row-gap:10px; padding:18px 0; }
     .identity {display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;white-space:normal;line-height:1.35;letter-spacing:normal;}
     .identity .identity-name {color:var(--ink);font-size:clamp(23px,2.6vw,30px);font-weight:700;letter-spacing:-.045em;white-space:nowrap;}
-    .identity .identity-affiliation {font-size:13px;color:var(--green);font-weight:500;letter-spacing:0;}
+    .identity .identity-name .identity-degree {color:var(--green);font-size:inherit;font-weight:inherit;letter-spacing:inherit;}
     .header-controls {margin-left:auto;min-width:0;}
     nav {gap:18px;}
     h1 {font-weight:620;letter-spacing:-.05em;line-height:1.06;overflow-wrap:break-word;font-size:clamp(39px,4.6vw,66px);}
@@ -192,7 +193,7 @@
     .card h3,.post-card h3,.pub-title {font-weight:550;letter-spacing:-.025em;}
     @media(max-width:1050px){ .header-controls {margin-left:0;} header {justify-content:space-between;}}
     @media(max-width:860px){ .hero {grid-template-columns:minmax(0,1fr) minmax(0,.66fr);} h1 {font-size:clamp(35px,5vw,53px);} }
-    @media(max-width:580px){ .identity {gap:3px 7px;} .identity .identity-name {font-size:26px;} .identity .identity-affiliation {font-size:13px;} .hero {grid-template-columns:1fr;} h1 {font-size:clamp(36px,9.5vw,53px);} nav{gap:12px 14px;} body {background-size:200px 200px,100px 100px,245px 245px,125px 125px,170px 170px,210px 210px,95px 95px; background-position:-82px 110px,75% 80px,calc(100% + 90px) 360px,5% 790px,calc(100% + 40px) 1100px,-100px 1400px,80% 1650px;} }
+    @media(max-width:580px){ .identity {gap:3px 7px;} .identity .identity-name {font-size:26px;} .hero {grid-template-columns:1fr;} h1 {font-size:clamp(36px,9.5vw,53px);} nav{gap:12px 14px;} body {background-size: 640px 430px, 480px 370px, 620px 410px, 620px 500px, 540px 520px, 620px 480px; background-position: right -315px top -175px, right -220px top 10px, right -125px top -255px, left -355px top 630px, left -260px top 870px, right -390px top 1320px;} }
   </style>
 </head>
 <body>
@@ -200,7 +201,7 @@
   <a class="skip" href="#main">Skip to content</a>
   <div class="wrap">
     <header>
-      <a class="identity" href="/" aria-label="Jenna Collier home"><span class="identity-name">Jenna Collier, PhD</span></a>
+      <a class="identity" href="/" aria-label="Jenna Collier home"><span class="identity-name">Jenna Collier<span class="identity-degree">, PhD</span></span></a>
       <div class="header-controls"><nav aria-label="Main navigation">
         <a href="/#research">Research</a>
         <a href="/#publications">Publications</a>
