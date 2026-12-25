@@ -1,0 +1,24 @@
+/* One shared header and subtle ocean bokeh for every page. */
+:root { --bokeh-a:rgba(74,156,184,.044);--bokeh-b:rgba(93,130,191,.039);--bokeh-c:rgba(113,200,203,.048); }
+@media (prefers-color-scheme:dark) { :root { --bokeh-a:rgba(66,150,181,.052);--bokeh-b:rgba(91,132,198,.044);--bokeh-c:rgba(76,178,189,.045); } }
+html {-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+header .identity {font:650 18px/1.35 var(--sans);letter-spacing:-.04em;color:var(--ink);white-space:nowrap;display:inline-block;}
+header .identity .identity-name {font:inherit;color:var(--ink);letter-spacing:inherit;}
+header .identity .identity-degree {font-size:inherit;line-height:inherit;font-weight:400;color:var(--green);letter-spacing:inherit;}
+body {
+  background-image:
+    radial-gradient(ellipse closest-side,var(--bokeh-a) 0%,var(--bokeh-a) 30%,transparent 100%),
+    radial-gradient(ellipse closest-side,var(--bokeh-b) 0%,var(--bokeh-b) 23%,transparent 100%),
+    radial-gradient(ellipse closest-side,var(--bokeh-c) 0%,var(--bokeh-c) 27%,transparent 100%),
+    radial-gradient(ellipse closest-side,var(--bokeh-b) 0%,var(--bokeh-b) 30%,transparent 100%),
+    radial-gradient(ellipse closest-side,var(--bokeh-a) 0%,var(--bokeh-a) 22%,transparent 100%),
+    radial-gradient(ellipse closest-side,var(--bokeh-c) 0%,var(--bokeh-c) 28%,transparent 100%);
+  background-size:min(76vw,980px) 620px,min(68vw,860px) 510px,min(81vw,1050px) 580px,min(78vw,920px) 680px,min(69vw,870px) 720px,min(75vw,950px) 620px;
+  background-position:right -145px top -150px,right -100px top 65px,right 75px top -170px,left -260px top 500px,left -180px top 730px,right -220px top 1120px;
+  background-repeat:no-repeat;
+}
+.blog-hero::before,.post-body::before {display:none;}
+@media(max-width:580px){
+  body {background-size:640px 430px,480px 370px,620px 410px,620px 500px,540px 520px,620px 480px;
+  background-position:right -240px top -145px,right -170px top 10px,right -100px top -210px,left -275px top 530px,left -200px top 770px,right -300px top 1190px;}
+}
